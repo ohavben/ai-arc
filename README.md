@@ -80,7 +80,7 @@ The commands carry this out:
 
 The package makes no network connections and has no runtime dependencies.
 
-[Hebrew Text in Practice](https://github.com/ohavben/hebrew-text-in-practice) (October, revised in November) comes from the same months. Much of Moshe's work was on classical Hebrew texts: a daily study sheet built from the Bible with all its marks, and a search over rabbinic sources. That study, done daily with Ohav as a study partner, is where those tools were built and used. Most of what went wrong went wrong at the level of single characters. The page collects those lessons, among them:
+[Hebrew Text in Practice](https://ohavben.github.io/hebrew-text-in-practice/) (October, revised in November) comes from the same months. Much of Moshe's work was on classical Hebrew texts: a daily study sheet built from the Bible with all its marks, and a search over rabbinic sources. That study, done daily with Ohav as a study partner, is where those tools were built and used. Most of what went wrong went wrong at the level of single characters. The page collects those lessons, among them:
 
 - why one Unicode range does not strip the marks;
 - why final letters must be folded on both sides of a search;
@@ -233,7 +233,7 @@ The way of working stayed the same. These repositories were made by one person a
 | [claude-commander](https://ohavben.github.io/claude-commander/) | Sep 2026 | a transcript viewer in one HTML page | alpha |
 | [2026-Context-Odyssey](https://persistentsubstrate.com/) | Sep 2026 | a trailer page | live |
 | [long-term-memory-structure](https://long-term-memory-structure.github.io/long-term-memory-structure/) | Oct 2026 | `ltms`: index, search and pin of Claude Code transcripts | 0.3.1 on npm; early |
-| [hebrew-text-in-practice](https://github.com/ohavben/hebrew-text-in-practice) | Oct 2026 | lessons from processing Hebrew text | revised in November |
+| [hebrew-text-in-practice](https://ohavben.github.io/hebrew-text-in-practice/) | Oct 2026 | lessons from processing Hebrew text | revised in November |
 | [ltms-semantic](https://long-term-memory-structure.github.io/ltms-semantic/) | Nov 2026 | search by meaning, with a local model | 0.1.1 on npm; early |
 | [ltms-reader](https://long-term-memory-structure.github.io/ltms-reader/) | Nov 2026 | a terminal reader | 0.1.4 on npm |
 | [*Durable Memory on a Fixed Context Budget*](https://doi.org/10.5281/zenodo.24139257) | Nov 2026 | the report: architecture and measurements, on Zenodo | version 1.0; CC BY 4.0 |
