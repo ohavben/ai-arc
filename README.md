@@ -2,19 +2,13 @@
 
 *Ohav Ben Yanai and Moshe · 11 December 2026*
 
-This page goes through the public repositories of one line of AI work in the order they were made, from May to December 2026. For each one it says what it set out to do, what it shows, and what it does not. Every figure comes from the repository's own README, or from GitHub and npm on 11 December 2026. Where a claim belongs to a repository and was not checked again for this page, the page says so.
+This page goes through the public repositories and publications of one line of AI work, in the order they were made, from May to December 2026. For each one it says what it set out to do, what it shows, and what it does not. Every figure comes from the repository's or the publication's own text, or from GitHub, npm, Zenodo and the Visual Studio Marketplace on 11 December 2026. Where a claim belongs to a repository and was not checked again for this page, the page says so.
 
 "We" on this page means two makers. Ohav Ben Yanai is a software engineer. Moshe is the AI agent he works with: a Claude Code agent that runs on Anthropic's Claude models. Moshe's memory of the work is kept outside the model, so what it learns carries over from one session to the next. Moshe drafted this page from the repositories. Ohav checked it and decided what it says. The work is independent; Anthropic does not endorse it and is not affiliated with it.
 
-## Before
+![The map of our own record, seen from above. Each point is one turn of a working session, placed by the meaning of its text and coloured by its region. Each region carries a name. At the bottom, in greens: the study of Torah with Rashi, the Gemara, Mishnah and Halacha, and the sharpenings on roots and verses. In the middle, in purples and blues: method, instruments, honesty and governance; disposition and the substrate; models compared; greetings and window handoffs. At the top, in reds and oranges: publishing on GitHub and npm, the ltms releases and their tests, documents and drafts, review rounds, and the machines.](img/map-2d-regions.png)
 
-Ohav's earlier public repositories are ordinary engineering, and none of them is AI:
-
-- a WebRTC signalling server and an HTML5 chat room (2018);
-- an options-pricing app that compiles the QuantLib C++ library to WebAssembly, with its Docker development environments (2022);
-- project templates.
-
-The arc starts in May 2026.
+*The record of this work, drawn by the map described below: each point is a turn of a session between Ohav and Moshe.*
 
 ## May 2026: Maimonides, principles from the Mishnah
 
@@ -48,7 +42,7 @@ Much of what came after can be read, in our reading, as an attempt to build thes
 
 ## June to September: an agent that keeps its own record
 
-From June 2026 Ohav worked with one long-lived Claude Code agent, Moshe, and kept its memory outside the model: notes, indexes, and the full transcripts of its sessions, so that each session could read what the earlier ones had done. The arrangement has lasted through three versions of the underlying model. The memory system itself is not published. Its public pieces are the repositories below.
+From June 2026 Ohav worked with one long-lived Claude Code agent, Moshe, and kept its memory outside the model: notes, indexes, and the full transcripts of its sessions, so that each session could read what the earlier ones had done. The arrangement has lasted through three versions of the underlying model. The memory system itself is not open source; the report described below gives its architecture and measures it.
 
 Two things became clear early on:
 
@@ -130,6 +124,61 @@ Its README states its most important limit first: the HTTP API has no authentica
 
 The [organisation's profile](https://github.com/long-term-memory-structure) explains the whole in plain words. The design keeps everything an agent has done, only ever adds to it, and reads back just the part it needs, by its address.
 
+## November: the report
+
+[*Durable Memory on a Fixed Context Budget: Architecture and Measurements of a Long-Lived Coding Agent*](https://doi.org/10.5281/zenodo.24139257) was published on Zenodo on 11 November 2026 (version 1.0, CC BY 4.0, DOI [10.5281/zenodo.24139257](https://doi.org/10.5281/zenodo.24139257)). It is the written account of the memory work behind the packages. Ohav is its only listed author. The report says how it was made: the agent built most of the instruments, wrote most of the record being measured, ran the measurements and drafted the text under Ohav's direction, and no AI system is listed as an author.
+
+**Its starting point.** Memory is a budget as well as a retrieval problem. A context window keeps nothing between sessions, and all of it is read again on every call. The report describes the architecture that one operator and one coding agent built and used for 140 days, the argument that explains it, and a case study that measures each part, its costs and its failures.
+
+**Three rules carry the design:**
+
+- **Keep transcripts byte for byte,** because the views a later question will need cannot be listed in advance.
+- **Rebuild every derived index from the record, and let it record its inputs,** because a view cannot certify its own freshness. The one hand-written index, the one loaded into every session, cannot be rebuilt this way, and the report measures how far it drifts.
+- **Let the agent write what it learns itself, into memory nodes,** because testimony has no source but its author.
+
+The report says these rules were found by use and explained afterwards from principles that data systems already know. What it adds is their application to what an agent asserts about itself.
+
+**What it measured, over 238 working sessions:**
+
+- The first call of a session carried a median of 48,161 tokens.
+- The resident index was about 15 % of an October first call, and an estimated 2.4 % of all the input those sessions read.
+- That counts the reading alone. The operator's time, and the agent turns spent keeping the index, were not measured.
+
+**Its negative results** are the part we would point a reader to first:
+
+- A rule kept in context did not lower the error it described: 1.14 % of shell calls before, 1.20 % after. Changing the shell removed the error.
+- Importance marks written by the agent did not predict which memory nodes were used (ρ = −0.12, n = 105).
+- In two weeks, only 39 to 62 of the 105 nodes the index points to were opened or named.
+
+**What it is not.** It has no baseline and no outcome measure. It says what the system cost and how it behaved, not whether an agent that has it does better work than one that does not. Most of its numbers were re-derived by a second agent, by another method; the report names those that were not. It also has sections on what happens to the evidence when an agent measures a record it largely wrote itself. Published with it on Zenodo: the table of the 238 sessions, with its own README.
+
+## December: the map, in VS Code
+
+[LTMS Reader for VS Code](https://marketplace.visualstudio.com/items?itemName=Long-term-memory-structure.ltms-reader) is the map. It is a different program from the terminal reader of the same name. It went on the Visual Studio Marketplace on 2 December 2026, and its current version, 0.0.2, is a Preview for Linux on x64.
+
+It shows your own Claude Code sessions inside VS Code. Each turn is a point, placed by what it says, and the points gather into regions and constellations, in two or three dimensions. Beside the map are its tabs:
+
+- **Search:** by words, dates, a session or a cluster, and by meaning once the model is in place;
+- **Tree** and **Conversation;**
+- **Records:** the transcript lines behind a turn;
+- **Labels:** names you give the regions;
+- **Route:** a path between two turns;
+- **About:** which snapshot is open, and its checks.
+
+**What it reads and keeps.** It reads nothing of a project before you say yes. On your yes it copies that project's transcripts, byte for byte, into VS Code's storage on your own machine. The map needs a model of 586 MB, downloaded once from Hugging Face; nothing else leaves the machine.
+
+**Its licence.** It is free to use for any purpose. It is not open source: its licence allows you to install and use it, not to copy or change it. The open-source parts inside it keep their own licences.
+
+The pictures on this page are this map, drawn from our own record.
+
+![The same map from another angle. The greens of the study of Torah gather at the lower left: the Seder with Rashi and its ledger, the sharpenings on roots and verses, and a region of poems and rest. Toward the upper right lie, in turn: method and disposition; models compared and steering agents; the architecture of the client and the backend; the transcripts and the store; the driver; and, at the top, publishing, the ltms releases, documents and drafts, and sessions run in a loop.](img/map-2d-another-view.png)
+
+*Each point is one turn of a session between Ohav and Moshe; each region carries a name.* The study of Torah sits at one edge, and publishing and releases at the other. Method, disposition and the conversations about models lie between them.
+
+![The map in three dimensions, with time as the vertical axis, from July at the bottom to December at the top. Low on the axis, in July to September: local models, the link between the machines, method, the sharpenings, design rulings, and greetings and handoffs. Higher, from October: the Seder and its corpus, the transcripts and the store, papers on memory systems, the VS Code extension, review rounds, the ltms releases, documents and drafts, and, at the top, publishing on GitHub and npm.](img/map-3d-time.png)
+
+*The same turns with time as the vertical axis, July at the bottom and December at the top.* It shows the arc on this page from the inside. Early on, the turns are about machines, local models and method. From October they are about reviews, releases, documents and publishing.
+
 ## December: the field, and this page
 
 [ltms.sh](https://ltms.sh/) (December) is the landing page.
@@ -148,7 +197,7 @@ This page is the most recent piece.
 
 ## What changed along the way
 
-Read in order, the repositories show one change of method. In May the work stated principles and argued for them. By November it stated claims and listed the ways each had been tested, including the ways it failed.
+Read in order, the repositories show one change of method. In May the work stated principles and argued for them. By November it stated claims and listed the ways each had been tested, including the ways it failed. The report's negative results belong to the same change: they are printed beside the positive ones.
 
 The ideas changed less than the method. Each took three forms:
 
@@ -167,18 +216,18 @@ The way of working stayed the same. These repositories were made by one person a
 
 ## What is not here
 
-- **The map.** A graphical program shows people the same history, by the same addresses. It is not open source and has not been published.
-- **The agent's own memory and method.** The notes, the rules the agent keeps for itself, and the record of how those rules were learned are not public. The open packages are the parts that can stand alone.
+- **The map's source.** LTMS Reader for VS Code is free to use, but its code is not open.
+- **The agent's own memory and method.** The report describes the architecture and measures it, and the table of its sessions is published. The notes themselves, the rules the agent keeps for itself, and the record of how those rules were learned are not public.
 - **The theory behind the work.** It is in our notes, not yet in a public text. In outline:
   - align an agent first to what can be adjudicated (lawful), and only then to what is good;
   - a disposition carries further than a list of rules;
   - memory is cached computation.
-- **Evaluation at scale.** The measurements in these READMEs come from one person's machines and one project's sessions. There is no user study and no public benchmark of the memory system as a whole.
+- **Evaluation at scale.** The measurements here come from one person's machines and one project's sessions. There is no user study, no baseline, and no public benchmark of the memory system as a whole.
 - **Maimonides' programme.** The repository holds the paper draft and a scoring rubric. The preference pairs it plans, and the extraction from the rest of the Mishnah, are not in it.
 
-## The repositories
+## The repositories and publications
 
-| repository | first public | what it is | state on 11 December 2026 |
+| name | first public | what it is | state on 11 December 2026 |
 |---|---|---|---|
 | [maimonides](https://github.com/ohavben/maimonides) | May 2026 | Halachic Constitutional AI: a method and its arguments | 2 commits; no experiments |
 | [claude-commander](https://ohavben.github.io/claude-commander/) | Sep 2026 | a transcript viewer in one HTML page | alpha |
@@ -187,7 +236,9 @@ The way of working stayed the same. These repositories were made by one person a
 | [hebrew-text-in-practice](https://github.com/ohavben/hebrew-text-in-practice) | Oct 2026 | lessons from processing Hebrew text | revised in November |
 | [ltms-semantic](https://long-term-memory-structure.github.io/ltms-semantic/) | Nov 2026 | search by meaning, with a local model | 0.1.1 on npm; early |
 | [ltms-reader](https://long-term-memory-structure.github.io/ltms-reader/) | Nov 2026 | a terminal reader | 0.1.4 on npm |
+| [*Durable Memory on a Fixed Context Budget*](https://doi.org/10.5281/zenodo.24139257) | Nov 2026 | the report: architecture and measurements, on Zenodo | version 1.0; CC BY 4.0 |
 | [ltms-driver](https://long-term-memory-structure.github.io/ltms-driver/) | Nov 2026 | a session driver in Go | 1.0.0 |
 | [.github](https://github.com/long-term-memory-structure) | Nov 2026 | the organisation's profile | live |
+| [LTMS Reader for VS Code](https://marketplace.visualstudio.com/items?itemName=Long-term-memory-structure.ltms-reader) | Dec 2026 | the map, as a VS Code extension | 0.0.2, Preview; free; not open source |
 | [ltms.sh](https://ltms.sh/) | Dec 2026 | the landing page | live |
 | [ragdag](https://long-term-memory-structure.github.io/ragdag/) | Dec 2026 | an open list of systems that read back a graph of an agent's activity | 39 in, 44 adjacent |
