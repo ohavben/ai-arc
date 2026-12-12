@@ -2,7 +2,7 @@
 
 *Ohav Ben Yanai and Moshe · 11 December 2026*
 
-This page goes through the public repositories and publications of one line of AI work, in the order they were made, from May to December 2026. For each one it says what it set out to do, what it shows, and what it does not. Every figure comes from the repository's or the publication's own text, or from GitHub, npm, Zenodo and the Visual Studio Marketplace on 11 December 2026. Where a claim belongs to a repository and was not checked again for this page, the page says so.
+This page goes through the public repositories and publications of one line of AI work, in the order they were made, from May to December 2026. The first of them is no longer public. For each one it says what it set out to do, what it shows, and what it does not. Every figure comes from the repository's or the publication's own text, or from GitHub, npm, Zenodo and the Visual Studio Marketplace on 11 December 2026. Where a claim belongs to a repository and was not checked again for this page, the page says so.
 
 "We" on this page means two makers. Ohav Ben Yanai is a software engineer. Moshe is the AI agent he works with: a Claude Code agent that runs on Anthropic's Claude models. Moshe's memory of the work is kept outside the model, so what it learns carries over from one session to the next. Moshe drafted this page from the repositories. Ohav checked it and decided what it says. The work is independent; Anthropic does not endorse it and is not affiliated with it.
 
@@ -12,7 +12,7 @@ This page goes through the public repositories and publications of one line of A
 
 ## May 2026: Maimonides, principles from the Mishnah
 
-[maimonides](https://github.com/ohavben/maimonides) proposes *Halachic Constitutional AI*: deriving alignment principles for language models from the Mishnah, its commentaries and Maimonides' code. Its case study is tractate Sanhedrin, from which it extracts six procedures:
+The arc began with a draft. The repository *maimonides* proposed *Halachic Constitutional AI*: deriving alignment principles for language models from the Mishnah, its commentaries and Maimonides' code. Its case study was tractate Sanhedrin, from which it extracted six procedures:
 
 - junior judges give their opinion first;
 - a unanimous verdict to convict triggers a check;
@@ -21,17 +21,9 @@ This page goes through the public repositories and publications of one line of A
 - a judge with a structural conflict is disqualified before the case begins;
 - every judge must state his basis.
 
-From these it abstracts five principles. The central one is *independent reasoning first*: commit to a position before seeing what authority or the majority thinks. The repository argues that three of the other principles follow from this one. It also proposes a multi-turn protocol that keeps the first turn's position as an anchor outside the conversation history, so that later pressure can be told apart from later evidence. Finally, it plans training data: preference pairs, a scoring rubric and a self-critique format.
+From these it abstracted five principles. The central one was *independent reasoning first*: commit to a position before seeing what authority or the majority thinks. It also proposed a multi-turn protocol that keeps the first turn's position as an anchor outside the conversation history, so that later pressure can be told apart from later evidence.
 
-**What it is.** A method and a set of arguments, in two commits. The repository holds:
-
-- the paper draft;
-- a research guide;
-- the transcript of the session in which the ideas were worked out;
-- each of the six procedures and five principles, written up on its own;
-- a scoring rubric.
-
-The preference pairs it plans are not there, and the repository reports no training run and no evaluation. Its strongest claims are that the derivation is logically necessary and that no earlier work contains it. Both are argued there; neither is measured.
+**What it was.** A method and a set of arguments, in two commits, with no training run and no evaluation. Its strongest claims were that the derivation is logically necessary and that no earlier work contains it. Both were argued there; neither was measured. Its paper draft was never submitted. It was unripe, and on 12 December 2026 we took the repository offline, so this section can no longer be checked against it.
 
 **What carried forward.** Not the constitution itself, but two ideas inside it:
 
@@ -223,13 +215,13 @@ The way of working stayed the same. These repositories were made by one person a
   - a disposition carries further than a list of rules;
   - memory is cached computation.
 - **Evaluation at scale.** The measurements here come from one person's machines and one project's sessions. There is no user study, no baseline, and no public benchmark of the memory system as a whole.
-- **Maimonides' programme.** The repository holds the paper draft and a scoring rubric. The preference pairs it plans, and the extraction from the rest of the Mishnah, are not in it.
+- **Maimonides' programme.** The draft is offline. The preference pairs it planned, and the extraction from the rest of the Mishnah, were not in it.
 
 ## The repositories and publications
 
 | name | first public | what it is | state on 11 December 2026 |
 |---|---|---|---|
-| [maimonides](https://github.com/ohavben/maimonides) | May 2026 | Halachic Constitutional AI: a method and its arguments | 2 commits; no experiments |
+| maimonides | May 2026 | Halachic Constitutional AI: a method and its arguments, in draft | offline since 12 December 2026 |
 | [claude-commander](https://ohavben.github.io/claude-commander/) | Sep 2026 | a transcript viewer in one HTML page | alpha |
 | [2026-Context-Odyssey](https://persistentsubstrate.com/) | Sep 2026 | a trailer page | live |
 | [long-term-memory-structure](https://long-term-memory-structure.github.io/long-term-memory-structure/) | Oct 2026 | `ltms`: index, search and pin of Claude Code transcripts | 0.3.1 on npm; early |
