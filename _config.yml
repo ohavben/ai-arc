@@ -1,4 +1,11 @@
-# GitHub Pages: this site's address, and the picture a link to it shows when it is shared
+# GitHub Pages: what this site is called, its address, and the picture a link to it shows when it is shared.
+# What each line is for: _layouts/default.html in long-term-memory-structure/theory, from where the page takes its look.
+title: "An arc, told honestly: AI work, May to December 2026"
+site_name: "An arc, told honestly"
+description: "The public repositories and publications of one line of AI work, May to December 2026, in the order they were made: what each shows, and what it does not."
+work_type: Article
+person_is: author
+plugins: [jekyll-sitemap]
 remote_theme: long-term-memory-structure/theory
 url: https://arc.ltms.sh
 baseurl: ""
