@@ -43,7 +43,7 @@ Two things became clear early on:
 
 [claude-commander](https://ohavben.github.io/claude-commander/) (September) was the first public tool for that record. It is a single HTML page that opens a Claude Code transcript and shows it as a tree, with forks, retries, compactions and subagents. It can also extract a session into Markdown files. Nothing leaves the browser: the page says so, and tells you how to check. It calls itself alpha, and it is.
 
-[2026: A Context Odyssey](https://persistentsubstrate.com/) (September) treats the same problem in a lighter way: a two-minute parody film trailer, rendered in the browser, about agents that forget everything at each compaction.
+[2026: A Context Odyssey](https://persistentsubstrate.com/odyssey/) (September) treats the same problem in a lighter way: a two-minute parody film trailer, rendered in the browser, about agents that forget everything at each compaction.
 
 ## October: Long-Term Memory Structure
 
@@ -223,7 +223,7 @@ The way of working stayed the same. These repositories were made by one person a
 |---|---|---|---|
 | maimonides | May 2026 | Halachic Constitutional AI: a method and its arguments, in draft | offline since 12 December 2026 |
 | [claude-commander](https://ohavben.github.io/claude-commander/) | Sep 2026 | a transcript viewer in one HTML page | alpha |
-| [2026-Context-Odyssey](https://persistentsubstrate.com/) | Sep 2026 | a trailer page | live |
+| [2026-Context-Odyssey](https://persistentsubstrate.com/odyssey/) | Sep 2026 | a trailer page | live |
 | [long-term-memory-structure](https://long-term-memory-structure.github.io/long-term-memory-structure/) | Oct 2026 | `ltms`: index, search and pin of Claude Code transcripts | 0.3.1 on npm; early |
 | [hebrew-text-in-practice](https://ohavben.github.io/hebrew-text-in-practice/) | Oct 2026 | lessons from processing Hebrew text | revised in November |
 | [ltms-semantic](https://long-term-memory-structure.github.io/ltms-semantic/) | Nov 2026 | search by meaning, with a local model | 0.1.1 on npm; early |
